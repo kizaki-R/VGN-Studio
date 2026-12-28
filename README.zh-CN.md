@@ -2,24 +2,24 @@
 <h1 align="center">VGN Studio</h1>
 <p align="center"><strong>VGN Dragonfly 3 Master 的非官方控制中心</strong><br>从系统托盘或菜单栏切换 DPI、查看电量，无需打开主窗口。</p>
 <p align="center">
-  <a href="CHANGELOG.md"><img src="docs/images/version.svg" alt="v1.0.0"></a>
-  <a href="Windows/README.md"><img src="docs/images/windows.svg" alt="Windows x64"></a>
-  <a href="macOS/README.md"><img src="docs/images/macos.svg" alt="macOS arm64"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0"><img src="docs/images/version.svg" alt="v1.0.0"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-Windows-x64-Setup.exe"><img src="docs/images/windows.svg" alt="Windows x64"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.pkg"><img src="docs/images/macos.svg" alt="macOS arm64"></a>
   <a href="LICENSE"><img src="docs/images/license.svg" alt="Source license · MIT"></a>
-  <a href="CHANGELOG.md"><img src="docs/images/tests.svg" alt="Local tests · Windows 76 · macOS 59"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0"><img src="docs/images/tests.svg" alt="Local tests · Windows 76 · macOS 59"></a>
 </p>
 <p align="center"><a href="README.md">繁體中文</a>　·　<a href="README.en.md">English</a>　·　<strong>简体中文</strong></p>
 
-## 1.0.0 源代码
+## 下载 1.0.0
 
-双平台源代码已开放。1.0.0 安装包尚未发布，目前可按照以下指南自行构建。
-
-| 系统要求 | 构建指南 |
+| 系统要求 | 下载 |
 | --- | --- |
-| **Windows 10（内部版本 19041 起）或 11 · x64** | [Windows 构建指南](Windows/README.md) |
-| **macOS 13 及以上 · Apple Silicon** | [macOS 构建指南](macOS/README.md) |
+| **Windows 10（内部版本 19041 起）或 11 · x64** | [Windows 安装程序 (EXE)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-Windows-x64-Setup.exe) |
+| **macOS 13 及以上 · Apple Silicon** | [安装包 (PKG)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.pkg) · [磁盘映像 (DMG)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.dmg) |
 
-[反馈问题](https://github.com/kizaki-R/VGN-Studio/issues)
+[校验文件 (SHA256.txt)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/SHA256.txt)　·　[版本说明](https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0)　·　[反馈问题](https://github.com/kizaki-R/VGN-Studio/issues)
+
+> Windows 安装程序和 macOS PKG 未签名。Mac 应用采用 ad-hoc 签名，未经 Apple 公证。安装前请核对 SHA-256，若不一致请停止安装。
 
 ## 界面预览
 
@@ -39,7 +39,11 @@
 
 **macOS**　任选一种安装方式。安装或更新时，打开 DMG 并运行 **Install VGN Studio**，按提示操作。也可以通过 PKG 使用 macOS 系统安装程序。如果系统请求“输入监控”权限，请先核实应用来源，再决定是否授权。
 
-接入 **2.4 GHz 接收器或 USB 数据线**，移动鼠标唤醒设备。Windows 和 Mac 在蓝牙模式下可查看连接状态、系统提供的电量和鼠标活动，无法调整 DPI 或回报率。使用 Windows 时可以保持接收器插入，Studio 会自动识别连接方式。在主窗口按 Ctrl+Shift+H 可显示蓝牙电量。如果仍在等待连接，请关闭其他正在配置鼠标的程序，再重新读取。
+## 连接鼠标
+
+要调整 DPI 或回报率，请将鼠标切到 **2.4 GHz** 模式并插入接收器，或连接 **USB 数据线**。移动鼠标唤醒设备。如果一直在等待连接，请先关闭其他正在配置鼠标的程序，再重新读取设置。
+
+**蓝牙模式仅供查看。** 两个平台都能检查鼠标活动，电量由系统提供。在 Windows 上切换到蓝牙时，无需拔下接收器。Studio 会自动识别连接方式，在主窗口按 `Ctrl+Shift+H` 可查看电量。
 
 ## 常用操作
 
@@ -54,7 +58,7 @@
 
 ## 测试与许可
 
-本地自动化测试通过 Windows 76 项、macOS 59 项。两个平台备份前都会核对两次完整读取的配置编号和设置页。自动化测试未覆盖所有真机连接和安装场景。
+本地自动化测试通过 Windows 76 项、macOS 59 项。两个平台备份前都会核对两次完整读取的配置编号和设置页。真机验证范围见版本说明。
 
 两个平台的 1.0.0 源代码均采用 [MIT](LICENSE) 许可证，版权归 Kizaki Works。macOS 0.3.2 保留[原 Freeware 许可](LICENSE-macOS-v0.3.2.txt)。第三方组件遵循各自的许可条款。
 

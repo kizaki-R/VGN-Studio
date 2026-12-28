@@ -2,24 +2,24 @@
 <h1 align="center">VGN Studio</h1>
 <p align="center"><strong>An unofficial control center for the VGN Dragonfly 3 Master</strong><br>Switch DPI and check your battery from the Windows system tray or the Mac menu bar.</p>
 <p align="center">
-  <a href="CHANGELOG.md"><img src="docs/images/version.svg" alt="v1.0.0"></a>
-  <a href="Windows/README.md"><img src="docs/images/windows.svg" alt="Windows x64"></a>
-  <a href="macOS/README.md"><img src="docs/images/macos.svg" alt="macOS arm64"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0"><img src="docs/images/version.svg" alt="v1.0.0"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-Windows-x64-Setup.exe"><img src="docs/images/windows.svg" alt="Windows x64"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.pkg"><img src="docs/images/macos.svg" alt="macOS arm64"></a>
   <a href="LICENSE"><img src="docs/images/license.svg" alt="Source license · MIT"></a>
-  <a href="CHANGELOG.md"><img src="docs/images/tests.svg" alt="Local tests · Windows 76 · macOS 59"></a>
+  <a href="https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0"><img src="docs/images/tests.svg" alt="Local tests · Windows 76 · macOS 59"></a>
 </p>
 <p align="center"><a href="README.md">繁體中文</a>　·　<strong>English</strong>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-## 1.0.0 source code
+## Download 1.0.0
 
-Source code is available for both platforms. The 1.0.0 installers have not been released yet. To build locally, follow the guide for your platform.
-
-| System requirements | Build guide |
+| System requirements | Download |
 | --- | --- |
-| **Windows 10 (build 19041+) or 11 · x64** | [Build for Windows](Windows/README.md) |
-| **macOS 13+ · Apple Silicon** | [Build for macOS](macOS/README.md) |
+| **Windows 10 (build 19041+) or 11 · x64** | [Windows installer (EXE)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-Windows-x64-Setup.exe) |
+| **macOS 13+ · Apple Silicon** | [Installer (PKG)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.pkg) · [Disk image (DMG)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/VGN-Studio-1.0.0-macOS-arm64.dmg) |
 
-[Report an issue](https://github.com/kizaki-R/VGN-Studio/issues)
+[Checksums (SHA256.txt)](https://github.com/kizaki-R/VGN-Studio/releases/download/v1.0.0/SHA256.txt)　·　[Release notes](https://github.com/kizaki-R/VGN-Studio/releases/tag/v1.0.0)　·　[Report an issue](https://github.com/kizaki-R/VGN-Studio/issues)
+
+> The Windows installer and macOS PKG are unsigned. The Mac app is ad-hoc signed and has not been notarized by Apple. Check the SHA-256 digest before installing. Stop if it differs.
 
 ## Preview
 
@@ -39,7 +39,11 @@ Hover over a **?** next to a Windows setting or press Tab to focus it. Read the 
 
 **macOS** — Choose one installer. For installation or updates, open the DMG and run **Install VGN Studio**. Alternatively, use the PKG with the macOS system installer. If macOS requests Input Monitoring, verify the app’s source before granting access.
 
-Connect the **2.4 GHz receiver or a USB data cable** and move the mouse to wake it. On Windows and Mac, Bluetooth provides connection status, activity checks and battery level when available. DPI and polling rate changes require the receiver or USB. Windows automatically detects Bluetooth even with the receiver plugged in. Press Ctrl+Shift+H in Studio to see the Bluetooth battery level. If the app is still waiting for a connection, close any other mouse configuration tool and try reading the settings again.
+## Connect your mouse
+
+To change DPI or polling rate, switch the mouse to **2.4 GHz** and plug in the receiver, or connect a **USB data cable**. Move the mouse to wake it. If Studio is still waiting for a connection, close any other mouse configuration tools and try reading the settings again.
+
+**Bluetooth is read-only.** Both apps can check mouse activity and show the battery level when the system reports it. On Windows, you can leave the receiver plugged in. Studio detects the Bluetooth connection automatically. Press `Ctrl+Shift+H` in the main window to see the battery level.
 
 ## Everyday controls
 
@@ -54,7 +58,7 @@ The app writes settings only to a verified **Dragonfly 3 Master**. It backs up t
 
 ## Tests and licensing
 
-Local automated tests passed on Windows (76) and macOS (59). Both apps compare two complete settings pages and profile IDs before saving a backup. Automated tests do not cover every hardware or installation scenario.
+Local automated tests passed on Windows (76) and macOS (59). Both apps compare two complete settings pages and profile IDs before saving a backup. See the release notes for hardware coverage.
 
 Source code for both 1.0.0 apps is available under [MIT](LICENSE), © Kizaki Works. macOS 0.3.2 retains its [Freeware license](LICENSE-macOS-v0.3.2.txt). Third-party components retain their respective licenses.
 
