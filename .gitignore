@@ -1,1 +1,9 @@
 .DS_Store
+**/bin/
+**/obj/
+**/dist/
+**/.build/
+**/.swiftpm/
+.vs/
+*.user
+*.pdb

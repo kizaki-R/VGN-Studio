@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="25" viewBox="0 0 136 25" role="img" aria-label="macOS arm64">
+  <title>macOS arm64</title>
+  <rect width="136" height="25" rx="6" fill="#242f43"/>
+  <path fill="#475875" d="M78 0h52q6 0 6 6v13q0 6-6 6h-52Z"/>
+  <g transform="translate(8 4.5)" stroke="white" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><rect x="1" y="2" width="14" height="10" rx="2"/><path d="M5 15h6M8 12v3"/></g>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,DejaVu Sans,sans-serif" font-size="11.5">
+    <text x="49" y="16.6">macOS</text>
+    <text x="107" y="16.6" font-weight="bold">arm64</text>
+  </g>
+</svg>

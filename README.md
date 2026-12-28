@@ -1,71 +1,63 @@
-# VGN Studio
+<p align="center"><img src="docs/images/mark.png" width="84" height="84" alt="VGN Studio"></p>
+<h1 align="center">VGN Studio</h1>
+<p align="center"><strong>VGN Dragonfly 3 Master 的非官方控制中心</strong><br>從系統匣或選單列切換 DPI、查看電量，不必離開手上的工作。</p>
+<p align="center">
+  <a href="CHANGELOG.md"><img src="docs/images/version.svg" alt="v1.0.0"></a>
+  <a href="Windows/README.md"><img src="docs/images/windows.svg" alt="Windows x64"></a>
+  <a href="macOS/README.md"><img src="docs/images/macos.svg" alt="macOS arm64"></a>
+  <a href="LICENSE"><img src="docs/images/license.svg" alt="Source license · MIT"></a>
+  <a href="CHANGELOG.md"><img src="docs/images/tests.svg" alt="Local tests · Windows 76 · macOS 59"></a>
+</p>
+<p align="center"><strong>繁體中文</strong>　·　<a href="README.en.md">English</a>　·　<a href="README.zh-CN.md">简体中文</a></p>
 
-**VGN Dragonfly 3 Master 的原生 macOS 控制中心** — 不用 Windows、不用 Chrome，Swift + IOKit HID 直接跟滑鼠溝通。
+## 1.0.0 原始碼
 
-> 非 VGN 官方軟體，與 VGN 無關。VGN、Dragonfly 為其各自權利人的商標。
+雙平台原始碼已開放。1.0.0 安裝檔尚未發布，目前可依下列指南自行建置。
 
-![VGN Studio 主畫面（總覽）](docs/screenshots/main.jpg)
+| 系統需求 | 建置指南 |
+| --- | --- |
+| **Windows 10（組建 19041 起）或 11 · x64** | [Windows 建置指南](Windows/README.md) |
+| **macOS 13 以上 · Apple Silicon** | [macOS 建置指南](macOS/README.md) |
 
-## 下載安裝
+[回報問題](https://github.com/kizaki-R/VGN-Studio/issues)
 
-到 **[Releases](https://github.com/kizaki-R/VGN-Studio/releases/latest)** 下載最新版：
+## 介面預覽
 
-| 檔案 | 說明 |
-|---|---|
-| `VGN-Studio-<版本>.dmg`（推薦） | 雙擊掛載 → 把 **VGN Studio** 拖進 **Applications** → 退出磁碟 |
-| `VGN-Studio-<版本>.pkg` | 雙擊用 macOS「安裝器」自動裝到 `/Applications` |
-| `VGN-Studio-<版本>-SHA256.txt` | 兩個安裝檔的 SHA-256 校驗值 |
+<p align="center">
+  <a href="docs/images/windows-zhTW.png"><img src="docs/images/windows-zhTW.png" width="55%" alt="Windows 裝置總覽、電量和六段 DPI 快捷鍵"></a>
+  <a href="docs/images/macos-zhTW.png"><img src="docs/images/macos-zhTW.png" width="43.4%" alt="macOS 總覽、回報率和常用設定"></a>
+</p>
+<p align="center"><em>兩邊的畫面都使用範例資料。點選圖片可看完整尺寸。</em></p>
 
-- 系統需求：**Apple Silicon（arm64）**、macOS 13 以上。
-- 安裝檔目前為 **ad-hoc 簽章、未經 Apple 公證**（免費發佈，未使用付費 Developer ID）。首次打開若出現「無法驗證開發者」：
-  1. Finder 對 App **右鍵 → 打開 → 打開**（macOS 15 之後可到「系統設定 → 隱私權與安全性」按「仍要開啟」）。
-  2. 若被下載隔離屬性擋住，可在終端機執行  
-     `xattr -dr com.apple.quarantine "/Applications/VGN Studio.app"`
-- **輸入監控權限**：第一次啟動時 App 會提示，請到「系統設定 → 隱私權與安全性 → **輸入監控**」開啟 **VGN Studio**；開好後切回 App 會自動重試，必要時按「重新啟動 App」。
+## 第一次使用
 
-## 功能亮點
+**Windows**　執行 EXE，選擇語言、桌面捷徑和登入啟動。安裝只套用到目前帳戶。關閉主視窗後，預設仍可點一下系統匣的蜻蜓圖示開啟快捷面板。
 
-### 懸浮 DPI 提示窗（HP Professor 1 同款）
-- 按滑鼠實體 DPI 鍵或 App 內切換 DPI 時，在游標所在螢幕上方浮出 **340 × 122 pt** 深色圓角小卡：大字顯示目前 DPI，副標顯示第幾段／共幾段。
-- **停留 1.5 秒 → 以 0.4 秒淡出 → 消失**（與 HP Professor 1 DPI 相同的時間設定）；連續切換會重新計時。
-- 預設不佔畫面；另有「常駐釘住」開關給想一直看著數值的人。
+把滑鼠移到設定旁的 **?**，或按 Tab 移到問號，即可看到白話說明與建議值。按 Esc 收起提示，不會改變滑鼠設定。
 
-### 五個標籤頁，一頁看完
-`總覽`／`效能`／`DPI`／`進階`／`韌體` — 不用在一長條頁面裡捲來捲去，所有開關旁都有 **`?` 小圓提示**，用白話解釋功能與建議設定。
+<img src="docs/images/help-zhTW.png" width="310" alt="抬升高度說明與建議值">
 
-### 即時切換與自動重連
-- **每 1 秒**輕量輪詢 DPI、回報率與電量，Mac 選單列與選單列面板、懸浮窗同步更新。
-- 滑鼠休眠或接收器中斷後，背景每 **2 秒自動重連**，醒來就恢復，不需手動按「重新掃描」。
-- 發生斷線再重連時，選單列面板維持固定尺寸，不會忽大忽小或留白。
+**macOS**　兩種安裝方式擇一即可。一般安裝或更新請開啟 DMG 中的 **Install VGN Studio**，依照畫面指示操作。也可以選擇 PKG，透過 macOS 系統安裝程式安裝。若系統要求「輸入監控」權限，請先確認程式來源，再決定是否授權。
 
-### DPI 可從介面新增
-- 最多 **8 段**（目前設定 6 段只是既有設定，不是上限）。
-- 按 **`＋`** 新增一組並自動帶入合理 DPI 與顏色；也可 `－` 減少、或按鉛筆編輯 DPI 值與顏色。
+接上 **2.4 GHz 接收器或 USB 傳輸線**，移動滑鼠喚醒裝置。Windows 和 Mac 在藍牙模式下可以查看連線狀態、系統提供的電量及滑鼠活動，無法調整 DPI 或回報率。使用 Windows 時，接收器可以保持插著。Studio 會自動辨識連線方式。在主視窗按 Ctrl+Shift+H 可顯示藍牙電量。若畫面仍顯示等待連線，請先關閉其他正在設定滑鼠的程式，再重新讀取。
 
-### 繁體中文／简体中文／English
-- 主視窗與選單列面板都能即時切換三種語言，並記住選擇。
+## 常用操作
 
-### 韌體（Beta）
-- 「韌體」分頁可選官方 `.bin`（拖放或檔案選擇），驗證檔頭 CRC、內嵌的正常模式／Boot 模式 VID/PID 與單／雙晶片資訊；**VID/PID 不符會鎖定禁止刷寫**，刷寫前需二次確認。
-- 也可一鍵查詢 VGN 官方線上韌體 API 或開啟官方網頁 HUB。
-- ⚠️ 韌體刷寫流程僅通過離線格式／封包單元測試，**尚未在真機上實際刷寫**。官方 HUB 亦建議接 USB 數據線升級；沒把握請使用官方工具。
+| 想做什麼 | 在哪裡調整 |
+| --- | --- |
+| 切換靈敏度 | 從 Windows 系統匣或 Mac 選單列選擇 DPI 段位。切換後可在螢幕上看到數值和段位提示。 |
+| 分辨常用段位 | 在 DPI 頁面調整各段數值與顏色，例如把日常工作和遊戲分成兩種顏色。 |
+| 查看裝置狀態 | 在總覽查看電量和回報率。滑鼠休眠後，程式會在背景重試連線。 |
+| 切換語言 | 在介面選擇繁體中文、英文或簡體中文，程式會記住選擇。 |
 
-## 螢幕截圖
+設定寫入僅限通過型號核對的 **Dragonfly 3 Master**。程式會先備份設定，寫入後再讀回比對。Windows 版尚未提供備份還原與韌體刷寫。macOS 的韌體功能仍屬實驗性質，僅做過離線測試，尚未完成實機刷寫驗證。
 
-| | |
-|:--:|:--:|
-| ![選單列面板](docs/screenshots/menubar.jpg) 選單列快捷面板（含 `?` 提示、語言切換） | ![懸浮 DPI 提示](docs/screenshots/hud.jpg) HP Professor 同款懸浮提示 |
-| ![DPI 分頁](docs/screenshots/tab-2.jpg) DPI 分頁：段位卡片、`＋` 新增 | ![韌體分頁](docs/screenshots/tab-4.jpg) 韌體分頁：`.bin` 驗證與安全檢查 |
-| ![English UI](docs/screenshots/en.jpg) English | ![简体中文 UI](docs/screenshots/zhhans.jpg) 简体中文 |
+## 版本與授權
 
-其他：[效能分頁](docs/screenshots/tab-1.jpg) · [進階分頁](docs/screenshots/tab-3.jpg) · [DPI 編輯視窗](docs/screenshots/dpi-sheet.jpg) · [離線自動重連畫面](docs/screenshots/offline.jpg)
+本機自動測試通過 Windows 76 項、macOS 59 項。兩端在備份前都會比對兩次完整讀取的設定檔編號與設定頁。自動測試未涵蓋所有實機連線與安裝情境。
 
-## 支援裝置
+雙平台 1.0.0 原始碼採 [MIT](LICENSE)，著作權歸 Kizaki Works。macOS 0.3.2 保留[原 Freeware 授權](LICENSE-macOS-v0.3.2.txt)。第三方元件依各自授權。
 
-- **完整寫入（已實機讀回驗證）**：VGN Dragonfly 3 Master（`CID=118`、`MID=43`、USB PID `4101`／`6661`、PAW3395、最高 36000 DPI）。
-- 其他 VGN 滑鼠可讀取基本資訊，但目前**唯讀**（App 會顯示唯讀提示），避免未驗證的寫入。
-- 藍牙模式不支援 HID 設定；建議使用 2.4G 接收器或有線連接。
+建置指南　[Windows](Windows/README.md) · [macOS](macOS/README.md)　·　[更新紀錄](CHANGELOG.md)
 
-## 授權
-
-免費軟體，詳見 [LICENSE](LICENSE) 與 [CHANGELOG.md](CHANGELOG.md)。
+VGN Studio 由 Kizaki Works 獨立開發，與 VGN 無隸屬關係。VGN 與 Dragonfly 商標屬各自權利人。
